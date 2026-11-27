@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealHunt — Black Friday 2026 Deal Finder</title>
+<meta name="description" content="55 real Black Friday 2026 deals, checked on Black Friday itself: sale price, usual price, discount, store link, and an honest verdict on whether each one is really a deal.">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="topbar">
+  <span class="brand">Deal<em>Hunt</em></span>
+  <span class="tagline">Black Friday 2026 &middot; deals checked today, not last week</span>
+  <span class="live">LIVE &middot; Fri 27 Nov 2026</span>
+</header>
+
+<section class="hero">
+  <h1>The <span class="sale-word">Black Friday</span> deals that are actually deals.</h1>
+  <p>Every price below was checked on Black Friday itself, 27 November 2026, at the store or in a deals roundup that names the store. Each card shows the sale price, the usual price, the discount, the store link, when it was checked &mdash; and a plain verdict on whether it is a new all-time low, a strong price, or just a routine sale.</p>
+  <div class="stats" aria-label="Sale summary">
+    <div class="stat"><b id="stat-deals">&ndash;</b><span>deals checked</span></div>
+    <div class="stat"><b id="stat-stores">&ndash;</b><span>stores</span></div>
+    <div class="stat"><b id="stat-savings">&ndash;</b><span>total savings if you bought them all</span></div>
+    <div class="stat"><b id="stat-checked">&ndash;</b><span>last price check</span></div>
+  </div>
+</section>
+
+<div class="controls">
+  <div class="search-row">
+    <label for="search">Search</label>
+    <input type="search" id="search" placeholder="Try &ldquo;AirPods&rdquo;, &ldquo;OLED&rdquo;, &ldquo;Dyson&rdquo;&hellip;" autocomplete="off">
+    <label for="store-filter">Store</label>
+    <select id="store-filter"></select>
+    <label for="discount-filter">At least</label>
+    <select id="discount-filter">
+      <option value="0">Any discount</option>
+      <option value="25">25% off</option>
+      <option value="40">40% off</option>
+      <option value="50">50% off</option>
+    </select>
+    <label for="sort-order">Sort by</label>
+    <select id="sort-order">
+      <option value="discount">Biggest discount</option>
+      <option value="saving">Biggest saving ($)</option>
+      <option value="price-low">Price: low to high</option>
+      <option value="price-high">Price: high to low</option>
+    </select>
+  </div>
+  <div class="chips" id="category-chips" role="group" aria-label="Filter by category"></div>
+</div>
+
+<p class="count-line" id="result-count" aria-live="polite"></p>
+<p class="legend">
+  <span><span class="dot dot-low"></span>New all-time low &mdash; lowest price ever tracked</span>
+  <span><span class="dot dot-strong"></span>Strong price &mdash; a deep cut on a current model</span>
+  <span><span class="dot dot-routine"></span>Routine sale &mdash; a real discount this product sees often</span>
+</p>
+
+<main class="grid" id="deal-grid"></main>
+<p class="empty-note" id="empty-note" hidden>No deals match that search. Try a different word, or clear a filter.</p>
+
+<section class="how">
+  <h2>How these deals were checked</h2>
+  <p>On Friday 27 November 2026 the maker of this page read each price at the store named on the card, or in a deals roundup that names that store &mdash; 9to5Mac, MacRumors, The Gadgeteer, AppleInsider, GamesRadar, FullCleared, Popular Science, Redmond Pie, Bee Bulletin, Home Stuff Reviews, Bargain Hunter, Pete Matheson, AppleScoop and Smart Home Gen. Two prices were read on the store's own page today: the TCL QM6K at Best Buy and the Samsung Frame Pro 85-inch at Samsung.com. The &ldquo;was&rdquo; price is the list or reference price the source quoted with the sale price, and the discount is worked out from those two numbers.</p>
+  <ul>
+    <li><b>New all-time low</b> means the source calls it the lowest price ever tracked for that product.</li>
+    <li><b>Strong price</b> means a deep cut on a current model, well below what it usually sells for.</li>
+    <li><b>Routine sale</b> means a real discount, but the kind this product gets at almost every sale event &mdash; worth buying if you need it, not worth rushing for.</li>
+    <li>Where the &ldquo;was&rdquo; price is the maker's reference price rather than a recent street price, the card says so.</li>
+  </ul>
+  <p>Prices move fast on Black Friday and stock runs out. Check the store page before you buy &mdash; the link on each card goes straight to the product at that store.</p>
+</section>
+
+<footer class="footer">
+  DealHunt &middot; built for Black Friday 2026 &middot; prices checked 27 Nov 2026, 11:30 PKT &middot; sale ends Cyber Monday, 30 Nov 2026
+</footer>
+
+<script type="module" src="./finder.js"></script>
+</body>
+</html>
